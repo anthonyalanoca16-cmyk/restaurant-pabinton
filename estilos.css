@@ -1,0 +1,482 @@
+/* Fondo general */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('WhatsApp Image 2026-03-30 at 5.04.31 PM.jpeg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: 0% 0%;
+    animation: backgroundMove 20s ease-in-out infinite;
+    margin: 0;
+    text-align: center;
+    transition: background-image 0.5s ease;
+}
+
+/* Animación del fondo */
+@keyframes backgroundMove {
+    0% { background-position: 0% 0%; }
+    25% { background-position: 100% 0%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+/* Título */
+h1 {
+    color: #fff;
+    padding: 20px;
+    font-size: 3.5em;
+    font-weight: bold;
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fff, 0 0 20px #ff6b6b, 0 0 35px #ff6b6b, 0 0 40px #ff6b6b;
+    animation: titleGlow 2s ease-in-out infinite alternate, titleShake 3s ease-in-out infinite, neonFlicker 1.5s ease-in-out infinite alternate;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+h1::before {
+    content: '🍽 Restaurante Gourmet';
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #ff6b6b;
+    text-shadow: 0 0 5px #ff6b6b, 0 0 10px #ff6b6b, 0 0 15px #ff6b6b, 0 0 20px #ff6b6b;
+    animation: neonFlicker 1.5s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+/* Glow, shake y flicker del título */
+@keyframes titleGlow {
+    from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fff, 0 0 20px #ff6b6b, 0 0 35px #ff6b6b, 0 0 40px #ff6b6b; }
+    to { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fff, 0 0 20px #4ecdc4, 0 0 35px #4ecdc4, 0 0 40px #4ecdc4; }
+}
+
+@keyframes titleShake {
+    0%, 100% { transform: translateX(0); }
+    10% { transform: translateX(-2px); }
+    20% { transform: translateX(2px); }
+    30% { transform: translateX(-2px); }
+    40% { transform: translateX(2px); }
+    50% { transform: translateX(0); }
+}
+
+@keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.4; }
+}
+
+/* Selector de fondo */
+#fondo-selector {
+    margin: 20px;
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+#fondo-selector input {
+    margin-left: 10px;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255,255,255,0.8);
+    font-size: 1em;
+    transition: background 0.3s;
+}
+
+#fondo-selector input:hover {
+    background: rgba(255,255,255,1);
+}
+
+/* Contenedor de tarjetas */
+.contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+    animation: containerSlideIn 1.5s ease-out;
+}
+
+@keyframes containerSlideIn {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Tarjetas */
+.card {
+    background: linear-gradient(135deg, #ffffff, #f0f0f0);
+    width: 220px;
+    border-radius: 20px;
+    box-shadow: 0px 15px 35px rgba(0,0,0,0.4);
+    overflow: hidden;
+    transition: transform 0.6s;
+    animation: cardBounce 0.8s ease-out;
+    perspective: 1000px;
+}
+
+.card:nth-child(1) { animation-delay: 0s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.4s; }
+.card:nth-child(4) { animation-delay: 0.6s; }
+.card:nth-child(5) { animation-delay: 0.8s; }
+
+/* Flip container */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* Animación de entrada */
+@keyframes cardBounce {
+    0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+    50% { transform: scale(1.05) rotate(2deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Hover tarjetas */
+.card:hover {
+    transform: scale(1.1) rotate(3deg);
+    box-shadow: 0px 20px 50px rgba(0,0,0,0.6), 0 0 20px #ff6b6b, 0 0 40px #ff6b6b;
+}
+
+/* Imagen */
+.imagen img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    transition: transform 0.4s, filter 0.4s;
+}
+
+.imagen img:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2) saturate(1.3);
+}
+
+/* Información */
+.info {
+    padding: 15px;
+    text-align: center;
+}
+
+.info h3 {
+    color: #333;
+    font-size: 1.4em;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+    animation: textBounce 1s ease-in-out;
+}
+
+@keyframes textBounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+    60% { transform: translateY(-3px); }
+}
+
+/* Precio */
+.precio {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
+    font-size: 1.5em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: priceGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes priceGlow {
+    from { filter: drop-shadow(0 0 5px #e74c3c); }
+    to { filter: drop-shadow(0 0 15px #c0392b); }
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+    transform: scale(1.5);
+    margin-top: 10px;
+    accent-color: #2ecc71;
+}
+
+/* Método de pago */
+.pago {
+    background: linear-gradient(135deg, #ffffff, #e0e0e0);
+    width: 280px;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+    animation: pagoSlide 1s ease-out;
+}
+
+.pago h3 {
+    color: #2c3e50;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    margin-bottom: 15px;
+    animation: textPulse 2s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Animación pago */
+@keyframes pagoSlide {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Select */
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+select:focus {
+    border-color: #2ecc71;
+    outline: none;
+}
+
+/* Botón */
+button {
+    margin: 20px;
+    padding: 15px 30px;
+    border: none;
+    background: linear-gradient(45deg, #2ecc71, #27ae60);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 12px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.3), 0 0 10px #2ecc71;
+    transition: all 0.4s;
+    animation: buttonPulse 1.5s ease-in-out infinite, buttonGlow 2s ease-in-out infinite alternate;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* Pulsar y glow del botón */
+@keyframes buttonPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes buttonGlow {
+    from { box-shadow: 0px 8px 20px rgba(0,0,0,0.3), 0 0 10px #2ecc71; }
+    to { box-shadow: 0px 8px 20px rgba(0,0,0,0.3), 0 0 20px #27ae60, 0 0 30px #27ae60; }
+}
+
+/* Pulsar botón */
+@keyframes buttonPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Hover botón */
+button:hover {
+    background: linear-gradient(45deg, #27ae60, #229954);
+    transform: translateY(-3px);
+    box-shadow: 0px 12px 30px rgba(0,0,0,0.4);
+}
+
+/* Resultado */
+#total {
+    font-size: 28px;
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px #f39c12;
+    animation: totalFade 1s ease-in-out, totalRainbow 3s ease-in-out infinite, totalGlow 2s ease-in-out infinite alternate;
+}
+
+/* Fade, rainbow y glow del total */
+@keyframes totalFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes totalRainbow {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes totalGlow {
+    from { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px #f39c12; }
+    to { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px #e67e22, 0 0 30px #e67e22; }
+}
+
+/* Animaciones de comida */
+.animacion {
+    position: fixed;
+    font-size: 45px;
+    z-index: 10;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    pointer-events: none;
+}
+
+.comida1 {
+    top: 10%;
+    left: 5%;
+    animation-name: zigzag;
+}
+
+.comida2 {
+    top: 20%;
+    right: 5%;
+    animation-name: circle;
+}
+
+.comida3 {
+    bottom: 10%;
+    left: 10%;
+    animation-name: bounce;
+}
+
+.comida4 {
+    bottom: 20%;
+    right: 10%;
+    animation-name: spinScale;
+}
+
+.comida5 {
+    top: 50%;
+    left: 2%;
+    animation-name: wave;
+}
+
+.comida6 {
+    top: 30%;
+    right: 15%;
+    animation-name: zigzag;
+}
+
+.comida7 {
+    bottom: 30%;
+    left: 15%;
+    animation-name: circle;
+}
+
+.comida8 {
+    top: 60%;
+    right: 2%;
+    animation-name: bounce;
+}
+
+.comida9 {
+    bottom: 40%;
+    right: 20%;
+    animation-name: spinScale;
+}
+
+.comida10 {
+    top: 40%;
+    left: 20%;
+    animation-name: wave;
+}
+
+/* Keyframes */
+@keyframes zigzag {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(20px) translateY(-20px); }
+    50% { transform: translateX(-20px) translateY(-40px); }
+    75% { transform: translateX(20px) translateY(-20px); }
+}
+
+@keyframes circle {
+    0% { transform: rotate(0deg) translateX(0) translateY(0); }
+    25% { transform: rotate(90deg) translateX(30px) translateY(0); }
+    50% { transform: rotate(180deg) translateX(30px) translateY(30px); }
+    75% { transform: rotate(270deg) translateX(0) translateY(30px); }
+    100% { transform: rotate(360deg) translateX(0) translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-30px); }
+    60% { transform: translateY(-15px); }
+}
+
+@keyframes spinScale {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes wave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(5deg); }
+    50% { transform: translateY(-20px) rotate(0deg); }
+    75% { transform: translateY(-10px) rotate(-5deg); }
+}
+
+/* Partículas */
+.particula {
+    position: fixed;
+    bottom: -10px;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #ff6b6b, #4ecdc4);
+    border-radius: 50%;
+    animation: floatUp 10s linear infinite;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+}

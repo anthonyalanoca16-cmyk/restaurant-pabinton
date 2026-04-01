@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurante Gourmet</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<h1>🍽 Restaurante PABINTON</h1>
+
+
+
+<div class="contenedor">
+
+    <div class="card">
+        <div class="imagen">
+            <img src="jhon2.jpeg" alt="Hamburguesa">
+        </div>
+        <div class="info">
+            <h3>Hamburguesa</h3>
+            <p class="precio">20 Bs</p>
+            <label>Cantidad: <input type="number" min="0" value="0" data-precio="20"></label>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="imagen">
+            <img src="jhon3.jpeg" alt="Pizza">
+        </div>
+        <div class="info">
+            <h3>Pizza</h3>
+            <p class="precio">15 Bs</p>
+            <label>Cantidad: <input type="number" min="0" value="0" data-precio="15"></label>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="imagen">
+            <img src="jhon1.jpeg" alt="Pollo">
+        </div>
+        <div class="info">
+            <h3>Pollo Broaster</h3>
+            <p class="precio">10 Bs</p>
+            <label>Cantidad: <input type="number" min="0" value="0" data-precio="10"></label>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="imagen">
+            <img src="jhon5.jpeg" alt="Salchipapa">
+        </div>
+        <div class="info">
+            <h3>Salchipapa</h3>
+            <p class="precio">12 Bs</p>
+            <label>Cantidad: <input type="number" min="0" value="0" data-precio="12"></label>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="imagen">
+            <img src="jhon4.jpeg" alt="Refresco">
+        </div>
+        <div class="info">
+            <h3>Refresco</h3>
+            <p class="precio">8 Bs</p>
+            <label>Cantidad: <input type="number" min="0" value="0" data-precio="8"></label>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="pago">
+    <h3>💳 Método de Pago</h3>
+    <select id="metodoPago">
+        <option value="Efectivo">Efectivo</option>
+        <option value="Tarjeta">Tarjeta</option>
+        <option value="QR">QR</option>
+    </select>
+</div>
+
+<button onclick="calcularTotal()">Calcular Total</button>
+
+<div id="total">Total: 0 Bs</div>
+
+
+
+<div class="animacion comida1">🍔</div>
+<div class="animacion comida2">🍕</div>
+<div class="animacion comida3">🍗</div>
+<div class="animacion comida4">🍟</div>
+<div class="animacion comida5">🥤</div>
+<div class="animacion comida6">🍟</div>
+<div class="animacion comida7">🍔</div>
+<div class="animacion comida8">🍕</div>
+<div class="animacion comida9">🍗</div>
+<div class="animacion comida10">🥤</div>
+
+
+<script>
+function calcularTotal() {
+    let total = 0;
+
+    let productos = document.querySelectorAll("input[type='number']");
+
+    productos.forEach(function(prod) {
+        let cantidad = parseInt(prod.value) || 0;
+        let precio = parseInt(prod.dataset.precio);
+        total += precio * cantidad;
+    });
+
+    let metodo = document.getElementById("metodoPago").value;
+
+    document.getElementById("total").innerHTML = "Total: " + total + " Bs (" + metodo + ")";
+}
+
+window.addEventListener('load', function() {
+    let inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach(function(input) {
+        input.addEventListener('input', calcularTotal);
+    });
+});
+
+document.getElementById("imagen-fondo").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.body.style.backgroundImage = "url('" + e.target.result + "')";
+            document.body.style.backgroundSize = "cover";
+            document.body.style.backgroundAttachment = "fixed";
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</script>
+
+</body>
+</html>
+</script>
